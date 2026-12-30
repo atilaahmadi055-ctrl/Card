@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کارت من</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:wght@500;700&family=Great+Vibes&family=Vazirmatn:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0c3b2e;--green:#1f6b4f;--milk:#f8f4e9;--sage:#b9ccb8;--gold:#c9a96a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:300;background:linear-gradient(130deg,#021a14,#0f5c45,#06281f,#14705a,#021a14) 0 0/400% 400%;min-height:100vh;padding:28px 16px;color:var(--deep)}
+main{max-width:420px;margin:auto}
+.arch{background:var(--milk);border-radius:210px 210px 24px 24px;padding:12px;box-shadow:0 30px 60px #0006}
+.in{border:1px solid var(--green);border-radius:200px 200px 16px 16px;outline:1px solid var(--sage);outline-offset:4px;padding:64px 22px 28px}
+h1{font:600 2.6rem/1.2 "Aref Ruqaa",serif;text-align:center;overflow-wrap:anywhere}
+.sub{text-align:center;color:var(--green);margin:6px 0 22px}
+label{display:block;margin:14px 0 4px;font-weight:500;font-size:.9rem}
+input,select{width:100%;padding:12px;border:1px solid var(--sage);border-radius:12px;background:#fffdf7;font:inherit;color:inherit}
+.date{display:flex;gap:8px}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:1px solid var(--deep);border-radius:40px;background:var(--deep);color:var(--milk);font:500 1rem Vazirmatn,Tahoma,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.alt{background:transparent;color:var(--deep)}
+:focus-visible{outline:3px solid #5fa883;outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:15px 4px;border-bottom:1px solid var(--sage);color:inherit;text-decoration:none}
+.row b{font-weight:500;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+a.row:hover{color:var(--green)}
+#qr{display:block;width:220px;max-width:100%;margin:8px auto;border-radius:14px}
+#msg{color:#8a2f1d;text-align:center;margin-top:10px}
+[hidden]{display:none!important}
+.door{position:fixed;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,var(--green),var(--deep));z-index:5;animation:open 1.3s .9s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+.door.r{right:0;border-left:1px solid var(--sage);--x:100%}.door.l{left:0;border-right:1px solid var(--sage);--x:-100%}
+@keyframes open{to{transform:translateX(var(--x));visibility:hidden}}
+#mono{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;position:relative;font:600 3.2rem "Aref Ruqaa",serif;color:var(--milk);background:var(--deep);box-shadow:0 10px 25px #0c3b2e55}
+#mono:before{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--green),var(--milk),var(--sage),var(--deep),var(--green));-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);animation:spin 2.5s 1.6s ease-out 1 backwards}
+@keyframes spin{to{transform:rotate(1turn)}}
+#card #name{background:linear-gradient(100deg,var(--deep) 40%,#5fa883 50%,var(--deep) 60%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2s 2s 2 backwards}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+#card:not([hidden])>*,#card .row{animation-fill-mode:backwards}
+#card .row,#card .btn,#card .sub,#mono{animation:rise .8s backwards;animation-delay:calc(1.6s + var(--i,0)*.15s)}
+#card .row{transition:padding .3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.leaf{position:fixed;top:-20px;width:9px;height:15px;border-radius:100% 0;background:var(--sage);opacity:.55;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important}.door,.leaf{display:none}}
+@keyframes aurora{to{background-position:100% 100%}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1}
+.arch{box-shadow:0 0 0 2px var(--gold),0 0 50px #c9a96a55,0 30px 60px #0008}
+.in{border-color:var(--gold)}
+.btn:not(.alt){background:linear-gradient(110deg,var(--deep) 40%,var(--gold) 50%,var(--deep) 60%) 0/250% 100%;animation:shine 2s 1s 1}
+.wheels{display:flex;gap:8px;position:relative;background:var(--deep);border:1px solid var(--gold);border-radius:20px;padding:0 8px;perspective:500px}
+.wheels:after{content:"";position:absolute;inset:44px 8px;border-block:1px solid var(--gold);background:#c9a96a22;border-radius:8px;pointer-events:none}
+.wheel{flex:1;height:132px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;padding:44px 0}
+.wheel div{height:44px;line-height:44px;text-align:center;scroll-snap-align:center;color:var(--sage);opacity:.45;transform:rotateX(45deg) scale(.85);transition:.3s;cursor:pointer}
+.wheel div.on{color:#fff5da;opacity:1;transform:scale(1.2);font-weight:500}
+.brand{margin:22px 0;padding:20px;border-radius:24px 4px;background:linear-gradient(140deg,var(--deep),var(--green));color:var(--milk);border:1px solid var(--gold);text-align:center}
+.brand h2{font:600 1.8rem "Aref Ruqaa",serif;color:#ecd9a8}
+video{width:100%;border-radius:20px;margin-top:16px}
+.row{align-items:center}.row a{color:inherit;text-decoration:none}.row b{display:block}.row small{color:var(--green)}
+.cp{border:1px solid var(--gold);background:none;border-radius:20px;padding:6px 14px;font:inherit;color:inherit;cursor:pointer;transition:.3s}
+.cp.ok{background:var(--deep);color:var(--milk);transform:scale(1.12) rotate(-3deg)}
+.hero{position:relative;height:62vh;margin:-64px -22px -52px;border-radius:200px 200px 0 0;overflow:hidden;background:linear-gradient(160deg,var(--green),#021a14)}
+.hero img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+.hero img{animation:zoom 12s ease-out both}
+@keyframes zoom{from{transform:scale(1.3)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,var(--milk))}
+.gem{position:fixed;width:var(--s);height:var(--s);background:#8fe0b4;opacity:.5;transform:rotate(45deg);pointer-events:none;animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy)) rotate(135deg);opacity:.9}}
+.arch{position:relative;padding:16px;border:3px solid transparent;background:linear-gradient(var(--milk),var(--milk)) padding-box,linear-gradient(135deg,#8a6a2a,#f7e3a1,#b8924a,#fff3c4,#8a6a2a) border-box}
+.arch:before{content:"";position:absolute;inset:7px;border:2px dotted var(--gold);border-radius:204px 204px 18px 18px;pointer-events:none}
+.arch:after{content:"❖";position:absolute;top:-22px;left:50%;margin-left:-22px;width:44px;height:44px;line-height:40px;text-align:center;font-size:24px;color:#f7e3a1;background:var(--deep);border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 18px #f7e3a188;z-index:2}
+.in{position:relative;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px}
+.in h1:first-child:after,.sub:after{content:"── ◆ ◇ ◆ ──";display:block;font:400 .8rem sans-serif;color:var(--gold);letter-spacing:2px}
+.in h1:first-child:after{margin-top:6px}.sub:after{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.gem{animation:none}}
+.btn,.btn:not(.alt){animation:none!important;transition:transform .15s}
+.btn:not(.alt){background:var(--deep)}
+.btn:active{transform:scale(.96)}
+#off{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+#make{position:relative;transform-origin:bottom}
+#make.melt{animation:melt 1.5s ease-in forwards!important;pointer-events:none}
+@keyframes melt{25%{transform:scale(1.04,.85);border-radius:40px}60%{transform:scale(.92,.55) translateY(8px);border-radius:12px 12px 50% 50%;color:#0000}100%{transform:scale(1.1,.06);opacity:0;color:#0000}}
+.drop{position:absolute;top:80%;width:12px;height:16px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--deep);animation:drip 1s ease-in both}
+@keyframes drip{from{transform:scale(.2)}to{transform:translateY(70px) scale(1,1.5);opacity:0}}
+#out.born{animation:born .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes born{from{opacity:0;transform:translateY(-30px) scale(.5,.1)}}
+
+#off{position:relative;transform-origin:bottom}
+#off.melt{animation:melt 1.5s ease-in forwards!important;pointer-events:none}
+#off .drop{background:var(--gold)}
+#qr{width:100%;max-width:340px}
+.spark{position:fixed;left:50%;top:50%;width:10px;height:10px;z-index:9;pointer-events:none;animation:boom 1.4s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--dx),var(--dy)) rotate(400deg);opacity:0}}
+#off.boom{animation:swell .45s ease-in forwards!important;pointer-events:none}
+@keyframes swell{20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-5px)}100%{transform:scale(1.18,1.5);box-shadow:0 0 45px #f7e3a1}}
+.shard{position:fixed;z-index:9;pointer-events:none;clip-path:polygon(50% 0,100% 100%,0 70%);animation:boom 1.2s cubic-bezier(.1,.7,.3,1) forwards}
+#mono img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px}
+#gallery>*{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;border-radius:20px;border:2px solid var(--gold);margin:0}
+#gallery:empty{display:none}
+#card:not([hidden]){animation:come 1.1s 1.2s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes come{from{opacity:0;transform:perspective(700px) translateZ(-600px) rotateY(60deg)}}
+input[type=file]{font-size:.85rem}
+h1{font-family:"Aref Ruqaa",serif}
+html[lang=en] body,html[lang=en] .btn{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.1rem}
+html[lang=en] h1,html[lang=en] .brand h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+#lang{display:block;margin:0 auto 40px;position:relative;z-index:2;padding:8px 26px;border-radius:30px;border:1px solid var(--gold);background:var(--deep);color:#f7e3a1;font:inherit;cursor:pointer}
+.door{z-index:20}.door.val,.door.wel{width:100%}.door.wel{background:none;border:0}body{overflow-x:hidden}
+.door.l,.door.r{width:52%;top:0;bottom:0;border:0;border-bottom:8px solid var(--gold);background:linear-gradient(#0008,#0000 18% 80%,#0007),repeating-linear-gradient(90deg,#021a14 0,#0c4a37 7%,#2a9472 11%,#0c4a37 15%,#021a14 22%);box-shadow:0 0 40px #000c;animation:curtain 2.4s 1.7s cubic-bezier(.6,0,.3,1) forwards}
+.door.l{left:0;transform-origin:left top;--k:-4deg}.door.r{right:0;transform-origin:right top;--k:4deg}
+@keyframes curtain{35%{transform:scaleX(.72) skewY(var(--k))}100%{transform:scaleX(.06) skewY(0);visibility:hidden}}
+.door.val{position:fixed;left:0;right:0;top:0;height:90px;z-index:22;background:radial-gradient(circle at 50% 0,#2a9472,#06281f 70%) 0 0/25% 100%;border-top:12px solid var(--gold);-webkit-mask:radial-gradient(60% 100% at 50% 0,#000 98%,#0000) 0 0/25% 100%;mask:radial-gradient(60% 100% at 50% 0,#000 98%,#0000) 0 0/25% 100%;filter:drop-shadow(0 8px 8px #0008);animation:fade .8s 3.6s forwards}
+.door.wel{position:fixed;inset:0;z-index:23;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#f7e3a1;text-shadow:0 4px 18px #000,0 0 30px #f7e3a188;animation:fade .8s 2s forwards}
+.wel b{font:400 5rem "Great Vibes",cursive;animation:pop 1.2s backwards}.wel span{font:700 2rem "Aref Ruqaa",serif}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+#card:not([hidden]){animation-delay:2.2s}#card .row,#card .btn,#card .sub,#mono{animation-delay:calc(2.8s + var(--i,0)*.15s)}
+#thumbs{display:flex;flex-wrap:wrap;gap:8px}#thumbs button{width:64px;height:64px;padding:0;border:2px solid var(--gold);border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+#thumbs img,#thumbs video{width:100%;height:100%;object-fit:cover;margin:0}#thumbs button:after{content:"×";position:absolute;top:0;right:4px;color:#fff;text-shadow:0 0 4px #000}
+@media(prefers-reduced-motion:reduce){.door{display:none!important}}
+input:not([type=file]),.wheels{border:1px solid var(--gold);box-shadow:0 2px 0 #c9a96a,0 5px 0 #8a6a2a,0 14px 18px #0c3b2e55,inset 0 2px 3px #fff;transition:transform .25s,box-shadow .25s}
+input:not([type=file]){border-radius:14px;margin-bottom:8px;animation:float 4s ease-in-out infinite alternate}
+input:not([type=file]):focus{animation:none;transform:translateY(-5px) scale(1.02);box-shadow:0 2px 0 #c9a96a,0 5px 0 #8a6a2a,0 22px 26px #0c3b2e66}
+.wheels{margin-bottom:8px}
+@keyframes float{to{transform:translateY(-3px)}}
+#make{display:block}
+</style>
+</head>
+<body>
+<button type="button" id="lang">English</button>
+<main class="arch"><div class="in">
+
+<form id="form">
+  <h1>کارت خودت رو بساز</h1>
+  <p class="sub">یک اسکن، همه‌ی راه‌های ارتباط با تو</p>
+  <label for="pf">📷 عکس پروفایل (اختیاری)</label><input id="pf" type="file" accept="image/*">
+  <label for="ads">🎬 عکس و ویدیوی تبلیغاتی (اختیاری)</label><input id="ads" type="file" accept="image/*,video/*" multiple>
+  <div id="thumbs"></div><p id="st" role="status"></p>
+  <label for="n">اسم</label><input id="n" required maxlength="40">
+  <label>تاریخ تولد</label>
+  <div class="date">
+    <select id="d" required aria-label="روز"><option value="">روز</option></select>
+    <select id="m" required aria-label="ماه"><option value="">ماه</option></select>
+    <select id="y" required aria-label="سال"><option value="">سال</option></select>
+  </div>
+  <label for="p">شماره تلفن</label><input id="p" type="tel" dir="ltr" required placeholder="0912 000 0000">
+  <label for="ig">آیدی اینستاگرام (اختیاری)</label><input id="ig" dir="ltr">
+  <label for="tg">آیدی تلگرام (اختیاری)</label><input id="tg" dir="ltr">
+  <label for="tt">آیدی تیک‌تاک (اختیاری)</label><input id="tt" dir="ltr">
+  <label for="bn">اسم برند (اختیاری)</label><input id="bn" maxlength="30">
+  <label for="bd">معرفی برند (اختیاری)</label><input id="bd" maxlength="90">
+  <div id="hostbox" hidden><label for="host">آدرس سایت (بعد از آپلود)</label><input id="host" dir="ltr" placeholder="https://..."></div>
+  <button class="btn" id="make">ساخت QR آنلاین (کارت کامل)</button>
+  <button type="button" class="btn alt" id="off">ساخت QR آفلاین (فقط مخاطب)</button>
+  <p id="msg" role="alert"></p>
+  <div id="out" hidden>
+    <canvas id="qr"></canvas>
+    <button type="button" class="btn" id="copy">کپی لینک</button>
+    <button type="button" class="btn" id="full">دیدن کارت کامل ✨</button>
+    <button type="button" class="btn alt" id="dl">دانلود QR</button>
+    <a class="btn alt" id="view">دیدن کارت</a>
+  </div>
+</form>
+
+<section id="card" hidden>
+  <div class="hero"><img src="cover.jpg" alt="" onerror="this.remove()"><video src="brand.mp4" autoplay muted loop playsinline onerror="this.remove()"></video></div>
+  <div id="mono" aria-hidden="true"></div>
+  <h1 id="name"></h1>
+  <p class="sub" id="age"></p>
+  <div id="rows"></div>
+  <div id="gallery"></div>
+  <div class="brand" id="brand" hidden><h2 id="bname"></h2><p id="bdesc"></p></div>
+  
+  <button type="button" class="btn" id="share">اشتراک‌گذاری کارت 💌</button>
+  <p id="sm" role="status"></p>
+  <a class="btn" id="save">ذخیره در مخاطبین</a>
+  <a class="btn alt" id="new">ساخت کارت خودم</a>
+</section>
+
+</div></main>
+<script>/* QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT license */
+const QRLIB=(()=>{const F={},C={};const require=n=>{n=n.slice(2);if(!C[n]){const module={exports:{}};C[n]=module;F[n](module,module.exports,require)}return C[n].exports};
+F['QRErrorCorrectLevel']=function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+F['QRPolynomial']=function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+F['QRMaskPattern']=function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+F['QRMode']=function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+F['QRUtil']=function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+F['QRMath']=function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+F['QR8bitByte']=function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+F['index']=function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+F['QRBitBuffer']=function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+F['QRRSBlock']=function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();</script>
+<script>
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+let media={pf:'',ads:[]},current=null;
+const months='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
+let lang='fa';
+const fa=n=>Number(n).toLocaleString(lang==='fa'?'fa-IR':'en-US',{useGrouping:false});
+const latin=s=>s.replace(/[۰-۹٠-٩]/g,c=>c.charCodeAt(0)&15);
+const today=()=>{const p={};new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(x=>p[x.type]=parseInt(x.value));return p};
+const add=(s,v,t)=>s.add(new Option(t,v));
+for(let i=1;i<=31;i++)add($('d'),i,fa(i));
+months.forEach((t,i)=>add($('m'),i+1,t));
+for(let i=today().year;i>=1300;i--)add($('y'),i,fa(i));
+
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const user=s=>s.trim().replace(/\/+$/,'').split('/').pop().split('?')[0].replace(/[^\w.]/g,'');
+
+if(location.protocol==='file:')$('hostbox').hidden=false;
+let link='';
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  $('msg').textContent='';$('out').hidden=true;
+  const o={n:$('n').value.trim(),b:[+$('y').value,+$('m').value,+$('d').value],p:latin($('p').value).replace(/[^\d+]/g,'')};
+  if(!o.n||o.p.length<8)return $('msg').textContent='اسم و شماره‌ی درست رو وارد کن.';
+  if(o.b[2]>(o.b[1]<7?31:30))return $('msg').textContent='این روز توی ماهی که انتخاب کردی وجود نداره.';
+  ['ig','tg','tt'].forEach(k=>{const v=user($(k).value);if(v)o[k]=v});
+  ['bn','bd'].forEach(k=>{const v=$(k).value.trim();if(v)o[k]=v});
+  const base=location.protocol==='file:'?$('host').value.trim().split('#')[0]:location.href.split('#')[0];
+  if(!/^https?:\/\//.test(base))return $('msg').textContent='اول سایت رو آپلود کن، بعد آدرسش رو اینجا بنویس.';
+  link=base+'#'+enc(o);
+  try{draw(link)}catch{return $('msg').textContent='ساخت QR انجام نشد. متن‌ها رو کوتاه‌تر کن.'}
+  $('view').href=link;$('copy').hidden=$('view').hidden=false;
+  party($('make'));
+};
+$('off').onclick=()=>{
+  $('msg').textContent='';$('out').hidden=true;
+  if(!$('form').reportValidity())return;
+  const clean=t=>t.replace(/[\r\n;,\\]/g,' ').trim();
+  const p=latin($('p').value).replace(/[^\d+]/g,'');
+  if(!clean($('n').value)||p.length<8)return $('msg').textContent='اسم و شماره‌ی درست رو وارد کن.';
+  if(+$('d').value>(+$('m').value<7?31:30))return $('msg').textContent='این روز توی ماهی که انتخاب کردی وجود نداره.';
+  const lines=['BEGIN:VCARD','VERSION:3.0','FN:'+clean($('n').value),'TEL:'+p,
+    'NOTE:تاریخ تولد '+[$('y').value,$('m').value,$('d').value].join('/')];
+  [['ig','https://instagram.com/'],['tg','https://t.me/'],['tt','https://tiktok.com/@']].forEach(([k,u])=>{const v=user($(k).value);if(v)lines.push('URL:'+u+v)});
+  if($('bn').value.trim())lines.push('ORG:'+clean($('bn').value));
+  lines.push('END:VCARD');
+  try{draw(lines.join('\r\n'))}catch{return $('msg').textContent='ساخت QR انجام نشد. متن‌ها رو کوتاه‌تر کن.'}
+  $('copy').hidden=$('view').hidden=true;
+  party($('off'));
+};
+function draw(text){
+  const q=new QRLIB.QRCode(-1,QRLIB.L.M);
+  q.addData(unescape(encodeURIComponent(text)));q.make();
+  const n=q.getModuleCount(),c=$('qr'),x=c.getContext('2d');
+  const info=[['تاریخ تولد',[$('y').value,$('m').value,$('d').value].join('/')],['تلفن',latin($('p').value)]];
+  [['ig','اینستاگرام'],['tg','تلگرام'],['tt','تیک‌تاک']].forEach(([k,l])=>{const v=user($(k).value);if(v)info.push([l,'@'+v])});
+  const H=1300+info.length*80;c.width=900;c.height=H;
+  const g=x.createLinearGradient(0,0,900,H);g.addColorStop(0,'#14705a');g.addColorStop(1,'#021a14');
+  x.fillStyle=g;x.fillRect(0,0,900,H);
+  const gem=(a,b,r,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(a,b-r);x.lineTo(a+r,b);x.lineTo(a,b+r);x.lineTo(a-r,b);x.fill()};
+  for(let i=0;i<50;i++)gem(Math.random()*900,Math.random()*H,4+Math.random()*12,'#8fe0b455');
+  const arch=(m)=>{x.beginPath();x.moveTo(m,H-m);x.lineTo(m,450);x.arc(450,450,450-m,Math.PI,0);x.lineTo(900-m,H-m);x.closePath()};
+  const gold=x.createLinearGradient(0,0,900,900);['#8a6a2a','#f7e3a1','#b8924a','#fff3c4','#8a6a2a'].forEach((v,i)=>gold.addColorStop(i/4,v));
+  arch(55);x.fillStyle='#f8f4e9';x.fill();x.strokeStyle=gold;x.lineWidth=12;x.stroke();
+  arch(80);x.lineWidth=4;x.setLineDash([3,10]);x.stroke();x.setLineDash([]);
+  gem(450,55,42,'#f7e3a1');gem(450,55,24,'#0c3b2e');
+  x.textAlign='center';x.direction='rtl';x.fillStyle='#0c3b2e';
+  x.font='bold 70px Tahoma,sans-serif';x.fillText($('n').value.trim(),450,310,640);
+  x.font='34px Tahoma,sans-serif';x.fillStyle='#8a6a2a';x.fillText($('bn').value.trim()||'◆ ◇ ◆',450,380,640);
+  const s=Math.floor(620/(n+8)),size=s*(n+8),left=(900-size)/2,top=430;
+  x.fillStyle='#fffdf7';x.fillRect(left,top,size,size);x.strokeStyle=gold;x.lineWidth=6;x.strokeRect(left,top,size,size);
+  x.fillStyle='#0c3b2e';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(left+(k+4)*s,top+(r+4)*s,s,s);
+  x.font='38px Tahoma,sans-serif';x.fillText(t('با دوربین گوشی اسکن کن'),450,1130);
+  info.forEach(([l,v],i)=>{const y=1210+i*80;
+    x.textAlign='right';x.direction='rtl';x.fillStyle='#8a6a2a';x.font='32px Tahoma,sans-serif';x.fillText(t(l),770,y);
+    x.textAlign='left';x.direction='ltr';x.fillStyle='#0c3b2e';x.fillText(v,130,y,420);
+    x.fillStyle='#c9a96a66';x.fillRect(130,y+25,640,2)});
+}
+function party(el){
+  const r=el.getBoundingClientRect();
+  el.classList.add('boom');
+  setTimeout(()=>{
+    for(let i=0;i<48;i++){const g=document.createElement('i');g.className='shard';
+      const px=(i%12)/12,py=Math.floor(i/12)/4;
+      g.style.cssText=`left:${r.left+px*r.width}px;top:${r.top+py*r.height}px;width:${r.width/12}px;height:${r.height/3}px;background:${['#c9a96a','#f7e3a1','#1f6b4f'][i%3]};--dx:${(px-.45)*420+Math.random()*80-40}px;--dy:${(py-.4)*380+Math.random()*160-80}px`;
+      document.body.append(g);setTimeout(()=>g.remove(),1300)}
+    el.style.visibility='hidden';
+  },450);
+  setTimeout(()=>{
+    $('out').hidden=false;$('out').classList.add('born');$('out').scrollIntoView({behavior:'smooth'});
+    for(let i=0;i<60;i++){const g=document.createElement('i'),a=Math.random()*6.28,r=80+Math.random()*260;g.className='spark';
+      g.style.cssText=`--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;background:${i%2?'#f7e3a1':'#8fe0b4'}`;
+      document.body.append(g);setTimeout(()=>g.remove(),1500)}
+    setTimeout(()=>{el.classList.remove('boom');el.style.visibility='';$('out').classList.remove('born')},900);
+  },1400);
+}
+$('full').onclick=()=>{
+  const o={n:$('n').value.trim(),b:[+$('y').value,+$('m').value,+$('d').value],p:latin($('p').value).replace(/[^\d+]/g,'')};
+  ['ig','tg','tt','bn','bd'].forEach(k=>{const v=$(k).value.trim();if(v)o[k]=v});
+  document.querySelectorAll('.door').forEach(e=>e.remove());show(o);scrollTo(0,0);
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(link);$('copy').textContent='لینک کپی شد'}
+  catch{$('msg').textContent=link}
+};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=$('qr').toDataURL();a.download='my-card.png';a.click()};
+
+function show(data){
+  if(!data&&!location.hash)return;
+  let o=data;if(!o)try{o=dec(location.hash.slice(1));if(!o.n||!o.p||!o.b)throw 0}catch{$('msg').textContent='این لینک ناقص یا خرابه.';return}
+  $('form').hidden=true;$('card').hidden=false;
+  const [y,m,d]=o.b,t=today();
+  const age=t.year-y-(t.month<m||(t.month===m&&t.day<d)?1:0);
+  $('name').textContent=o.n;
+  $('age').textContent=fa(age)+(lang==='fa'?' ساله':' years old');
+  $('rows').textContent='';
+  const row=(label,val,href)=>{
+    const r=document.createElement('div');r.className='row';
+    const w=document.createElement('span'),l=document.createElement('small'),v=document.createElement(href?'a':'b');
+    l.textContent=label;const t=document.createElement('b');t.textContent=val;t.dir=href?'ltr':'rtl';
+    if(href){v.href=href;v.target='_blank';v.rel='noopener';v.append(t)}else{v.textContent=val}
+    const c=document.createElement('button');c.type='button';c.className='cp';c.textContent='کپی';
+    c.onclick=async()=>{
+      try{await navigator.clipboard.writeText(val);c.textContent='کپی شد ✓';c.classList.add('ok')}catch{c.textContent='نشد'}
+      setTimeout(()=>{c.textContent='کپی';c.classList.remove('ok')},1500)};
+    w.append(l,v);r.append(w,c);$('rows').append(r);
+  };
+  row('اسم',o.n);
+  row('تاریخ تولد',fa(d)+' '+(lang==='fa'?months[m-1]:EN[months[m-1]])+' '+fa(y));
+  row('تلفن',o.p,'tel:'+o.p);
+  if(o.bn||o.bd){$('brand').hidden=false;$('bname').textContent=o.bn||'';$('bdesc').textContent=o.bd||''}
+  const urls=[];
+  [['ig','اینستاگرام','https://instagram.com/'],['tg','تلگرام','https://t.me/'],['tt','تیک‌تاک','https://tiktok.com/@']].forEach(([k,l,u])=>{
+    const v=o[k]&&user(o[k]);if(v){row(l,'@'+v,u+v);urls.push('URL:'+u+v)}
+  });
+  current=o;
+  $('mono').textContent=Array.from(o.n)[0];
+  if(media.pf){const im=new Image();im.src=media.pf;im.alt='';$('mono').textContent='';$('mono').append(im)}
+  $('gallery').textContent='';
+  (media.ads.length?media.ads:samples()).forEach(a=>{const e=document.createElement(a.v?'video':'img');e.src=a.src;if(a.v){e.controls=true;e.playsInline=true}else e.alt='';$('gallery').append(e)});
+  [...$('rows').children,$('save'),$('new')].forEach((el,i)=>el.style.setProperty('--i',i+1));
+  if(!document.querySelector('.door')){
+    ['r','l','val','wel'].forEach(c=>{const e=document.createElement('div');e.className='door '+c;if(c==='wel')e.innerHTML='<b>Welcome</b><span>خوش آمدید</span>';document.body.append(e)});
+
+  }
+  const vc=['BEGIN:VCARD','VERSION:3.0','FN:'+o.n.replace(/[\r\n;,\\]/g,' '),'TEL:'+o.p.replace(/[^\d+]/g,''),...urls,'END:VCARD'].join('\r\n');
+  $('save').href=URL.createObjectURL(new Blob([vc],{type:'text/vcard'}));
+  $('save').download='contact.vcf';
+}
+// چرخ انتخاب تاریخ
+const box=document.querySelector('.date');box.className='wheels';
+['d','m','y'].forEach(id=>{
+  const sel=$(id),w=document.createElement('div');w.className='wheel';sel.hidden=true;sel.required=false;
+  const opts=[...sel.options].slice(1),items=opts.map((o,i)=>{const e=document.createElement('div');e.textContent=o.text;e.onclick=()=>w.scrollTo({top:i*44,behavior:'smooth'});w.append(e);return e});
+  let cur=0;const mark=()=>{const i=Math.max(0,Math.min(items.length-1,Math.round(w.scrollTop/44)));items[cur].classList.remove('on');items[cur=i].classList.add('on');sel.value=opts[i].value};
+  w.tabIndex=0;w.onscroll=mark;box.append(w);
+  w.init=()=>{const i=id==='y'?Math.max(0,opts.findIndex(o=>o.value==='1380')):0;w.scrollTop=i*44;sel.value=opts[i].value;items[cur=i].classList.add('on')};
+  w.init();
+});
+// ذخیره‌ی پیش‌نویس تا با بسته شدن صفحه پاک نشه
+const keys=['n','p','ig','tg','tt','bn','bd'];
+try{const dr=JSON.parse(localStorage.getItem('draft')||'{}');keys.forEach(k=>$(k).value=dr[k]||'')}catch{}
+$('form').addEventListener('input',()=>{try{localStorage.setItem('draft',JSON.stringify(Object.fromEntries(keys.map(k=>[k,$(k).value]))))}catch{}});
+// لوزی‌های متحرک پس‌زمینه
+const rnd=(a,b)=>a+Math.random()*(b-a);
+for(let i=0;i<22;i++){const g=document.createElement('i');g.className='gem';
+  g.style.cssText=`left:${rnd(0,96)}%;top:${rnd(0,96)}%;--s:${rnd(7,18)}px;--t:${rnd(4,9)}s;--dx:${rnd(-50,50)}px;--dy:${rnd(-70,70)}px`;
+  document.body.prepend(g)}
+// عکس و ویدیو
+const read=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function shrink(f,max){
+  const im=new Image();im.src=await read(f);await im.decode();
+  const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',.82);
+}
+$('pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{media.pf=await shrink(f,500);$('st').textContent='عکس پروفایل اضافه شد ✓'}catch{$('st').textContent='این عکس باز نشد، یکی دیگه انتخاب کن.'}};
+$('ads').onchange=async e=>{
+  let size=media.ads.reduce((t,a)=>t+a.src.length,0),skip=0;$('st').textContent='در حال آماده‌سازی...';
+  for(const f of e.target.files){
+    try{const v=f.type.startsWith('video'),src=v?await read(f):await shrink(f,1200);
+      if(size+src.length>20e6){skip++;continue}size+=src.length;media.ads.push({v,src})}catch{skip++}
+  }
+  e.target.value='';thumbs();
+  $('st').textContent=fa(media.ads.length)+' فایل اضافه شد ✓'+(skip?' — '+fa(skip)+' فایل بزرگ یا خراب بود':'');
+};
+// اشتراک‌گذاری: فایل کارت (آفلاین) یا لینک (اگه سایت آنلاین باشه)
+$('share').onclick=async()=>{
+  const data=JSON.stringify({o:current,m:media,l:lang}).replace(/</g,'\\u003c');
+  const html=SRC.replace('<script>',()=>'<script>window.CARD='+data+'<\/script><script>');
+  const file=new File([html],'card.html',{type:'text/html'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]}))return await navigator.share({files:[file],title:current.n});
+    if(!media.pf&&!media.ads.length&&location.protocol.startsWith('http')){
+      const u=location.href.split('#')[0]+'#'+enc(current);
+      await navigator.clipboard.writeText(u);return $('sm').textContent='لینک کارت کپی شد ✓'}
+  }catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='card.html';a.click();
+  $('sm').textContent='فایل card.html دانلود شد؛ برای طرف مقابل بفرستش.';
+};
+function thumbs(){$('thumbs').textContent='';media.ads.forEach((a,i)=>{
+  const w=document.createElement('button');w.type='button';w.title='حذف';
+  const m=document.createElement(a.v?'video':'img');m.src=a.src;w.append(m);
+  w.onclick=()=>{media.ads.splice(i,1);thumbs();$('st').textContent=''};$('thumbs').append(w)})}
+let made;
+function samples(){if(made)return made;return made=[['#14705a','#021a14','◆'],['#c9a96a','#5a4318','❖'],['#2b8c70','#0c3b2e','✦']].map(([a,b,icon],i)=>{
+  const c=document.createElement('canvas');c.width=640;c.height=800;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,640,800);
+  g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,640,800);x.strokeStyle='#f7e3a1';x.lineWidth=4;
+  for(let r=80;r<380;r+=60){x.beginPath();x.arc(320,360,r,0,7);x.stroke()}
+  x.fillStyle='#fff5da';x.textAlign='center';x.font='150px serif';x.fillText(icon,320,410);x.font='44px Georgia,serif';x.fillText('Sample '+(i+1),320,720);
+  return {v:false,src:c.toDataURL('image/jpeg',.8)}})}
+// دو زبانه
+const EN={'کارت خودت رو بساز':'Create your card','یک اسکن، همه‌ی راه‌های ارتباط با تو':'One scan, every way to reach you','📷 عکس پروفایل (اختیاری)':'📷 Profile photo (optional)','🎬 عکس و ویدیوی تبلیغاتی (اختیاری)':'🎬 Promo photos and videos (optional)','اسم':'Name','تاریخ تولد':'Birth date (Persian calendar)','شماره تلفن':'Phone number','تلفن':'Phone','آیدی اینستاگرام (اختیاری)':'Instagram ID (optional)','آیدی تلگرام (اختیاری)':'Telegram ID (optional)','آیدی تیک‌تاک (اختیاری)':'TikTok ID (optional)','اینستاگرام':'Instagram','تلگرام':'Telegram','تیک‌تاک':'TikTok','اسم برند (اختیاری)':'Brand name (optional)','معرفی برند (اختیاری)':'About your brand (optional)','ساخت QR آفلاین (فقط مخاطب)':'Offline QR (contact only)','ساخت QR آنلاین (کارت کامل)':'Online QR (full card)','آدرس سایت (بعد از آپلود)':'Site address (after upload)','دیدن کارت کامل ✨':'View full card ✨','دانلود QR':'Download QR','اشتراک‌گذاری کارت 💌':'Share card 💌','ذخیره در مخاطبین':'Save to contacts','ساخت کارت خودم':'Create my own card','کپی':'Copy','کپی شد ✓':'Copied ✓','نشد':'Failed','عکس پروفایل اضافه شد ✓':'Profile photo added ✓','اسم و شماره‌ی درست رو وارد کن.':'Enter a valid name and number.','با دوربین گوشی اسکن کن':'Scan with your phone camera','فایل card.html دانلود شد؛ برای طرف مقابل بفرستش.':'card.html downloaded. Send it to the other person.',
+'فروردین':'Farvardin','اردیبهشت':'Ordibehesht','خرداد':'Khordad','تیر':'Tir','مرداد':'Mordad','شهریور':'Shahrivar','مهر':'Mehr','آبان':'Aban','آذر':'Azar','دی':'Dey','بهمن':'Bahman','اسفند':'Esfand'};
+const t=x=>lang==='en'&&EN[x]||x;
+function tr(){
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){
+    if(n.parentNode.closest('script,#lang,#name,#bname,#bdesc'))continue;
+    if(n.nodeValue!==n._out)n._fa=n.nodeValue;
+    let v=n._fa;
+    if(lang==='en')v=EN[v.trim()]||(/^[۰-۹]+$/.test(v)?latin(v):v);
+    n._out=v;if(n.nodeValue!==v)n.nodeValue=v;
+  }
+}
+new MutationObserver(tr).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='fa'?'rtl':'ltr';$('lang').textContent=l==='fa'?'English':'فارسی';tr();if(current&&!$('card').hidden)show(current)}
+$('lang').onclick=()=>setLang(lang==='fa'?'en':'fa');
+// کج شدن سه‌بعدی کارت
+const arch=document.querySelector('.arch');
+addEventListener('pointermove',e=>{if($('card').hidden||e.pointerType!=='mouse')return;arch.style.transform=`perspective(900px) rotateY(${(e.clientX/innerWidth-.5)*8}deg)`});
+if(location.hash&&location.protocol.startsWith('http')&&!window.CARD){
+  const has=async f=>{try{return (await fetch(f,{method:'HEAD'})).ok}catch{return false}};
+  (async()=>{
+    if(await has('profile.jpg'))media.pf='profile.jpg';
+    for(const f of ['ad1.jpg','ad2.jpg','ad3.jpg','ad1.mp4','ad2.mp4'])if(await has(f))media.ads.push({v:f.endsWith('mp4'),src:f});
+    if(current&&(media.pf||media.ads.length))show(current);
+  })();
+}
+if(window.CARD){setLang(window.CARD.l||'fa');media=window.CARD.m;show(window.CARD.o);$('new').hidden=true}
+$('new').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload()};
+onhashchange=()=>show();show();
+</script>
+</body>
+</html>
